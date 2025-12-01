@@ -1,0 +1,35 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific
+input/*.pdf
+output/*.pdf
+
+# Keep directory structure
+!input/.gitkeep
+!output/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

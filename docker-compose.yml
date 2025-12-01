@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  pdf-translator:
+    build: .
+    container_name: article-translator
+    volumes:
+      - ./input:/app/input
+      - ./output:/app/output
+      - ./.env:/app/.env
+    environment:
+      - SOURCE_LANG=${SOURCE_LANG:-en}
+      - TARGET_LANG=${TARGET_LANG:-ja}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://localhost:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-gemma2:2b}
+      - SECRET_KEY=${SECRET_KEY:-dev-secret-key-change-in-production}
+      - DEBUG=${DEBUG:-False}
+    restart: unless-stopped
+    ports:
+      - 8000:8000
